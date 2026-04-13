@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rebel Finance — Connecting...</title>
+  <style>
+    body { background: #070B14; color: #00C8E8; font-family: system-ui; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; flex-direction: column; gap: 16px; }
+    .icon { font-size: 48px; }
+    .title { font-size: 20px; font-weight: 700; }
+    .sub { font-size: 14px; color: #6B8CAE; }
+  </style>
+</head>
+<body>
+  <div class="icon">✓</div>
+  <div class="title">Bank Connected!</div>
+  <div class="sub">You can close this tab and return to Rebel Vault.</div>
+  <script>
+    // Send the OAuth params back to the local server
+    fetch('http://localhost:8080/callback' + window.location.search + window.location.hash)
+      .catch(() => {})
+    // Also try redirecting directly
+    setTimeout(() => {
+      window.location.href = 'http://localhost:8080/callback' + window.location.search + window.location.hash
+    }, 500)
+  </script>
+</body>
+</html>
